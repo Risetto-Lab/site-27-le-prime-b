@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #EDE6DA;
+  --color-background-alt: #F5F0E6;
+  --color-primary: #2B2A28;
+  --color-accent: #C17A56;
+  /* #C17A56 only hits ~2.7:1 against the sand background and ~4.2:1 against
+     charcoal, both below WCAG AA's 4.5:1 for text. Keep the true accent for
+     decorative/icon/background use (where non-text contrast rules apply)
+     and use these adjusted variants anywhere accent-colored text sits on
+     a solid background. */
+  --color-accent-ink: #8F4F2C;
+  --color-accent-bright: #E0946B;
+  --color-accent-cta: #D0997C;
+  --color-secondary: #8B9A85;
+  --color-hairline: #B8935A;
+  --color-slate: #756F63;
+  --color-slate-dark: #55524C;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-background-alt: var(--color-background-alt);
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-bright: var(--color-accent-bright);
+  --color-accent-cta: var(--color-accent-cta);
+  --color-secondary: var(--color-secondary);
+  --color-hairline: var(--color-hairline);
+  --color-slate: var(--color-slate);
+  --color-slate-dark: var(--color-slate-dark);
+  --font-heading: var(--font-instrument-serif);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.sr-only-focusable {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.sr-only-focusable:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
